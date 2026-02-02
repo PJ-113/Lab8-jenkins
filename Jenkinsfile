@@ -2,10 +2,20 @@ pipeline {
     agent any
 
     stages {
-        stage('Run Robot Tests') {
+        stage('Run Robot Framework Test') {
             steps {
-                sh 'robot tests/Lab8.robot'
+                sh '''
+                    robot \
+                    --outputdir results \
+                    tests/Lab8.robot
+                '''
             }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'results/**', fingerprint: true
         }
     }
 }
