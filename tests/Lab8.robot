@@ -1,11 +1,13 @@
 *** Settings ***
 Library    SeleniumLibrary
+Library    BuiltIn
 Suite Setup    Open Browser To Login Page
-Suite Teardown    Close Browser
+Suite Teardown    Close All Browsers
 
 *** Test Cases ***
 Open KKU Computing Website
-    Title Should Contain    วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+    ${title}=    Get Title
+    Should Contain    ${title}    วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
 
 *** Keywords ***
 Open Browser To Login Page
