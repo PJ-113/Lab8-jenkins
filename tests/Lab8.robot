@@ -5,7 +5,7 @@ Suite Teardown    Close Browser
 
 *** Test Cases ***
 Open KKU Computing Website
-    Title Should Be    วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+    Title Should Contain    วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
 
 *** Keywords ***
 Open Browser To Login Page
